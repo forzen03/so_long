@@ -10,7 +10,7 @@ OBJ         = $(SRC:.c=.o)
 CC          = cc
 CFLAGS      = -Wall -Wextra -Werror
 LIBFT       = $(LIBFT_DIR)/libft.a
-MLX_FLAGS   = -lmlx -lXext -lX11
+MLX_FLAGS   = -Lminilibx-linux -lmlx -lXext -lX11
 
 all: $(LIBFT) $(NAME)
 
@@ -18,7 +18,7 @@ $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
 %.o: %.c so_long.h
-	$(CC) $(CFLAGS) -I/usr/include -Imlx_linux -O3 -c $< -o $@
+	$(CC) $(CFLAGS) -I/usr/include -Iminilibx-linux -O3 -c $< -o $@
 
 $(NAME): $(OBJ)
 	$(CC) $(OBJ) $(LIBFT) $(MLX_FLAGS) -o $(NAME)
